@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".LoginOptionsActivity">
+
+    <!-- Header -->
+    <View
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:background="@color/light_purple"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Back Arrow -->
+    <ImageView
+        android:id="@+id/btnBack"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:src="@drawable/ic_arrow_back"
+        android:contentDescription="Back"
+        android:padding="8dp"
+        app:tint="@color/black"
+        app:layout_constraintTop_toTopOf="@id/header"
+        app:layout_constraintBottom_toBottomOf="@id/header"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="16dp" />
+
+    <!-- StudyMate Title -->
+    <TextView
+        android:id="@+id/titleStudyMate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textColor="@color/dark_gray"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/header"
+        app:layout_constraintBottom_toBottomOf="@id/header"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Clipboard Icon -->
+    <ImageView
+        android:id="@+id/clipboardIcon"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:src="@drawable/ic_clipboard"
+        android:contentDescription="@string/app_name"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="60dp" />
+
+    <!-- Login Button -->
+    <Button
+        android:id="@+id/btnLogin"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="@string/login"
+        android:textColor="@color/dark_gray"
+        android:textSize="18sp"
+        android:background="@drawable/button_role_style"
+        app:layout_constraintTop_toBottomOf="@id/clipboardIcon"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="60dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp" />
+
+    <!-- Register Button -->
+    <Button
+        android:id="@+id/btnRegister"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="@string/register"
+        android:textColor="@color/dark_gray"
+        android:textSize="18sp"
+        android:background="@drawable/button_role_style"
+        app:layout_constraintTop_toBottomOf="@id/btnLogin"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp" />
+
+    <!-- Social Icons Container -->
+    <LinearLayout
+        android:id="@+id/socialIconsContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/btnRegister"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="40dp"
+        android:gravity="center">
+
+        <!-- Google Icon -->
+        <ImageButton
+            android:id="@+id/btnGoogle"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/circular_button"
+            android:src="@drawable/ic_google"
+            android:contentDescription="Google"
+            android:layout_marginEnd="20dp"
+            android:scaleType="fitCenter"
+            android:padding="12dp" />
+
+        <!-- Microsoft Icon -->
+        <ImageButton
+            android:id="@+id/btnMicrosoft"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/circular_button"
+            android:src="@drawable/ic_microsoft"
+            android:contentDescription="Microsoft"
+            android:scaleType="fitCenter"
+            android:padding="12dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

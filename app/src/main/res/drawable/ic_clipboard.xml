@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    
+    <!-- Clipboard base -->
+    <path
+        android:fillColor="#8B4513"
+        android:pathData="M30,10 L30,5 C30,3 31,2 32,2 L88,2 C89,2 90,3 90,5 L90,10 L95,10 C97,10 99,12 99,14 L99,100 C99,102 97,104 95,104 L25,104 C23,104 21,102 21,100 L21,14 C21,12 23,10 25,10 Z"/>
+    
+    <!-- Clipboard clip -->
+    <path
+        android:fillColor="#C0C0C0"
+        android:pathData="M40,2 L80,2 C82,2 83,3 83,5 L83,15 C83,17 82,18 80,18 L40,18 C38,18 37,17 37,15 L37,5 C37,3 38,2 40,2 Z"/>
+    
+    <!-- Checkbox 1 with green check -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#000000"
+        android:strokeWidth="1"
+        android:pathData="M35,35 L35,50 L50,50 L50,35 Z"/>
+    <path
+        android:fillColor="#00FF00"
+        android:strokeWidth="2"
+        android:strokeColor="#00FF00"
+        android:pathData="M38,42 L42,46 L47,38"/>
+    
+    <!-- Checkbox 2 with blue check -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#000000"
+        android:strokeWidth="1"
+        android:pathData="M35,55 L35,70 L50,70 L50,55 Z"/>
+    <path
+        android:fillColor="#0000FF"
+        android:strokeWidth="2"
+        android:strokeColor="#0000FF"
+        android:pathData="M38,62 L42,66 L47,58"/>
+    
+    <!-- Checkbox 3 with red check -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#000000"
+        android:strokeWidth="1"
+        android:pathData="M35,75 L35,90 L50,90 L50,75 Z"/>
+    <path
+        android:fillColor="#FF0000"
+        android:strokeWidth="2"
+        android:strokeColor="#FF0000"
+        android:pathData="M38,82 L42,86 L47,78"/>
+    
+    <!-- Lines in checklist -->
+    <path
+        android:strokeWidth="2"
+        android:strokeColor="#000000"
+        android:pathData="M55,42 L75,42"/>
+    <path
+        android:strokeWidth="2"
+        android:strokeColor="#000000"
+        android:pathData="M55,62 L75,62"/>
+    <path
+        android:strokeWidth="2"
+        android:strokeColor="#000000"
+        android:pathData="M55,82 L75,82"/>
+    
+    <!-- Pen -->
+    <path
+        android:fillColor="#FF6600"
+        android:pathData="M85,20 L90,15 L95,20 L93,22 L88,22 Z"/>
+    <path
+        android:fillColor="#0066FF"
+        android:pathData="M87,20 L91,24 L93,22 Z"/>
+</vector>
