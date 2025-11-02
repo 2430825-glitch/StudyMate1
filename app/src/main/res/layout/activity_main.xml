@@ -28,7 +28,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
-                android:src="@android:drawable/ic_menu"
+                android:src="@drawable/ic_add"
                 android:contentDescription="Menú de usuario" />
         </androidx.appcompat.widget.Toolbar>
 
@@ -42,6 +42,37 @@
             android:textStyle="bold"
             android:layout_marginTop="40dp"
             android:textColor="#333" />
+
+        <TextView
+            android:id="@+id/tvTituloTareas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tareas del grupo"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#333"
+            android:layout_marginTop="30dp"
+            android:paddingStart="20dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerTareas"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="16dp"
+            android:clipToPadding="false"
+            android:scrollbars="vertical" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btnAgregarTarea"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|bottom"
+            android:layout_margin="24dp"
+            android:contentDescription="Agregar tarea"
+            app:backgroundTint="#AFA7F1"
+            app:srcCompat="@drawable/ic_add" />
+
 
     </LinearLayout>
 
@@ -59,7 +90,7 @@
             android:layout_width="100dp"
             android:layout_height="100dp"
             android:layout_gravity="center"
-            android:src="@android:drawable/ic_menu_myplaces"
+            android:src="@drawable/ic_user"
             android:contentDescription="Foto de perfil" />
 
         <TextView

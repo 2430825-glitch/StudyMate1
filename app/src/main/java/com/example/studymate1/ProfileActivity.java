@@ -1,4 +1,4 @@
-package com.tu_paquete.activities;
+package com.example.studymate1;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
@@ -7,7 +7,7 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.content.Intent;
-import com.tu_paquete.R;
+
 
 public class ProfileActivity extends AppCompatActivity {
 
