@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,6 +19,7 @@ public class RegisterActivity extends AppCompatActivity {
 
     private EditText etName, etLastName, etEmail, etPassword;
     private Button btnRegister;
+    private ImageButton btnBack;
 
     private FirebaseAuth mAuth;
     private DatabaseReference dbRef, groupsRef;
@@ -35,6 +37,7 @@ public class RegisterActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.editEmail);
         etPassword = findViewById(R.id.editPassword);
         btnRegister = findViewById(R.id.btnRegister);
+        btnBack = findViewById(R.id.btnBack);
 
         // Firebase
         mAuth = FirebaseAuth.getInstance();
@@ -45,6 +48,7 @@ public class RegisterActivity extends AppCompatActivity {
         role = getIntent().getStringExtra(WelcomeActivity.EXTRA_ROLE);
         groupCode = getIntent().getStringExtra(WelcomeActivity.EXTRA_GROUP_CODE);
 
+        btnBack.setOnClickListener(v -> finish());
         btnRegister.setOnClickListener(v -> registerUser());
     }
 

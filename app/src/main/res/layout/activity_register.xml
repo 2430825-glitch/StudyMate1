@@ -21,18 +21,19 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <!-- Back Arrow -->
-        <ImageView
+        <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:src="@drawable/ic_arrow_back"
-            android:contentDescription="Back"
-            android:padding="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Atrás"
+            android:layout_marginTop="16dp"
+            android:layout_marginStart="8dp"
             app:tint="@color/black"
             app:layout_constraintTop_toTopOf="@id/header"
             app:layout_constraintBottom_toBottomOf="@id/header"
-            app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginStart="16dp" />
+            app:layout_constraintStart_toStartOf="parent" />
 
         <!-- StudyMate Title -->
         <TextView

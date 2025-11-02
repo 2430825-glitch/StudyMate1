@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -25,6 +26,7 @@ public class AgregarTareaActivity extends AppCompatActivity {
 
     private EditText etTitulo, etDescripcion, etFecha;
     private Button btnGuardarTarea;
+    private ImageButton btnBack;
     private DatabaseReference tareasRef;
     private FirebaseAuth mAuth;
     private String codigoClase;
@@ -38,6 +40,7 @@ public class AgregarTareaActivity extends AppCompatActivity {
         etDescripcion = findViewById(R.id.etDescripcion);
         etFecha = findViewById(R.id.etFecha);
         btnGuardarTarea = findViewById(R.id.btnGuardarTarea);
+        btnBack = findViewById(R.id.btnBack);
 
         mAuth = FirebaseAuth.getInstance();
 
@@ -60,6 +63,9 @@ public class AgregarTareaActivity extends AppCompatActivity {
 
         // Guardar tarea
         btnGuardarTarea.setOnClickListener(v -> guardarTarea());
+
+        // Retroceso
+        btnBack.setOnClickListener(v -> finish());
     }
 
     private void mostrarDatePicker() {

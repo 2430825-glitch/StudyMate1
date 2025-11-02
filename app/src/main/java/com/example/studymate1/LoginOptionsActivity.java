@@ -3,6 +3,7 @@ package com.example.studymate1;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageButton;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -11,6 +12,7 @@ public class LoginOptionsActivity extends AppCompatActivity {
     private Button btnLogin, btnRegister;
     private String role;
     private String groupCode;
+    private ImageButton btnBack;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,10 +21,13 @@ public class LoginOptionsActivity extends AppCompatActivity {
 
         btnLogin = findViewById(R.id.btnLogin);
         btnRegister = findViewById(R.id.btnRegister);
+        btnBack = findViewById(R.id.btnBack);
 
         // Obtener datos de WelcomeActivity
         role = getIntent().getStringExtra(WelcomeActivity.EXTRA_ROLE);
         groupCode = getIntent().getStringExtra(WelcomeActivity.EXTRA_GROUP_CODE);
+
+        btnBack.setOnClickListener(v -> finish());
 
         btnLogin.setOnClickListener(v -> {
             Intent intent = new Intent(LoginOptionsActivity.this, LoginActivity.class);
