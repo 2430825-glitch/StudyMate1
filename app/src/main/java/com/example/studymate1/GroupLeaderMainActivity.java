@@ -20,6 +20,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.*;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class GroupLeaderMainActivity extends AppCompatActivity {
@@ -42,7 +43,7 @@ public class GroupLeaderMainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_main); // ajusta si tu layout difiere
 
         mAuth = FirebaseAuth.getInstance();
         dbRef = FirebaseDatabase.getInstance().getReference("users");
@@ -59,7 +60,7 @@ public class GroupLeaderMainActivity extends AppCompatActivity {
         btnCambiarContrasena = findViewById(R.id.btnCambiarContrasena);
         btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
         btnAgregarTarea = findViewById(R.id.btnAgregarTarea);
-        recyclerTareas = findViewById(R.id.recyclerTareas);
+        recyclerTareas = findViewById(R.id.recyclerTareas); // asegúrate que exista en tu layout
         tvNombreUsuario = findViewById(R.id.tvNombreUsuario);
         tvPerfil = findViewById(R.id.tvPerfil);
         tvCodigoClase = findViewById(R.id.tvCodigoClase);
@@ -67,7 +68,7 @@ public class GroupLeaderMainActivity extends AppCompatActivity {
         // Configurar RecyclerView
         recyclerTareas.setLayoutManager(new LinearLayoutManager(this));
         tareaList = new ArrayList<>();
-        tareaAdapter = new TareaAdapter(tareaList);
+        tareaAdapter = new TareaAdapter(tareaList, codigoClase, true);
         recyclerTareas.setAdapter(tareaAdapter);
 
         // Cargar datos

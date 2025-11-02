@@ -1,12 +1,11 @@
 package com.example.studymate1;
 
-public class Tarea{
+public class Tarea {
     private String id, titulo, descripcion, fechaLimite, userId, fechaCreacion;
+    private boolean completada; // ✅ NUEVO campo
 
-    // Constructor vacío requerido por Firebase
     public Tarea() { }
 
-    // Constructor completo
     public Tarea(String id, String titulo, String descripcion, String fechaLimite, String userId, String fechaCreacion) {
         this.id = id;
         this.titulo = titulo;
@@ -14,6 +13,7 @@ public class Tarea{
         this.fechaLimite = fechaLimite;
         this.userId = userId;
         this.fechaCreacion = fechaCreacion;
+        this.completada = false; // por defecto
     }
 
     // Getters
@@ -23,4 +23,8 @@ public class Tarea{
     public String getFechaLimite() { return fechaLimite; }
     public String getUserId() { return userId; }
     public String getFechaCreacion() { return fechaCreacion; }
+    public boolean isCompletada() { return completada; }
+
+    // Setters (añade este para actualizar)
+    public void setCompletada(boolean completada) { this.completada = completada; }
 }

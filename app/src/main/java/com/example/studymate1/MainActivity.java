@@ -68,7 +68,8 @@ public class MainActivity extends AppCompatActivity {
         // Configurar RecyclerView
         recyclerTareas.setLayoutManager(new LinearLayoutManager(this));
         tareaList = new ArrayList<>();
-        tareaAdapter = new TareaAdapter(tareaList);
+        tareaAdapter = new TareaAdapter(tareaList, codigoClase, false);
+
         recyclerTareas.setAdapter(tareaAdapter);
 
         // Cargar tareas

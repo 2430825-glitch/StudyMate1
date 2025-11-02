@@ -67,7 +67,7 @@ public class CompanionMainActivity extends AppCompatActivity {
         // RecyclerView
         recyclerTareas.setLayoutManager(new LinearLayoutManager(this));
         tareaList = new ArrayList<>();
-        tareaAdapter = new TareaAdapter(tareaList);
+        tareaAdapter = new TareaAdapter(tareaList, codigoClase, false);
         recyclerTareas.setAdapter(tareaAdapter);
 
         cargarDatosUsuario();
@@ -91,7 +91,14 @@ public class CompanionMainActivity extends AppCompatActivity {
         });
 
         // Compañero no agrega tareas
-        btnAgregarTarea.setVisibility(View.GONE);
+        // ✅ Ahora el compañero también puede agregar tareas
+        btnAgregarTarea.setVisibility(View.VISIBLE);
+        btnAgregarTarea.setOnClickListener(v -> {
+            Intent intent = new Intent(CompanionMainActivity.this, AgregarTareaActivity.class);
+            intent.putExtra("codigoClase", getIntent().getStringExtra("codigoClase"));
+            startActivity(intent);
+        });
+
     }
 
     private void cargarDatosUsuario() {

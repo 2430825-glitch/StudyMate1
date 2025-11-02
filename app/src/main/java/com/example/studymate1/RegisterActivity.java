@@ -1,6 +1,7 @@
 package com.example.studymate1;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -95,6 +96,13 @@ public class RegisterActivity extends AppCompatActivity {
                             finish();
                         }
                     });
+
+                    // Guardar email y contraseña en SharedPreferences
+                    SharedPreferences prefs = getSharedPreferences("auth", MODE_PRIVATE);
+                    prefs.edit()
+                         .putString("email", email)
+                         .putString("password", password) // o hash(password)
+                         .apply();
                 });
     }
 }
