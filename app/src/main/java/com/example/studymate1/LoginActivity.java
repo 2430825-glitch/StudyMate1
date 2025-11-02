@@ -2,7 +2,7 @@ package com.example.studymate1;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
+import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -14,25 +14,22 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
 
 public class LoginActivity extends AppCompatActivity {
 
-    private FirebaseAuth mAuth;
-    private EditText editEmail;
-    private EditText editPassword;
+    private EditText editEmail, editPassword;
     private Button btnLogin;
+    private ImageView btnBack;
+    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
-        
+
+        // Ajuste del header (por si usas EdgeToEdge)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.header), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(0, systemBars.top, 0, 0);
@@ -42,92 +39,48 @@ public class LoginActivity extends AppCompatActivity {
         // Inicializar Firebase Auth
         mAuth = FirebaseAuth.getInstance();
 
-        ImageView btnBack = findViewById(R.id.btnBack);
-        btnLogin = findViewById(R.id.btnLogin);
+        // Referencias a vistas
         editEmail = findViewById(R.id.editEmail);
         editPassword = findViewById(R.id.editPassword);
+        btnLogin = findViewById(R.id.btnLogin);
+        btnBack = findViewById(R.id.btnBack);
 
-        btnBack.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
-            }
-        });
+        // Botón para regresar a la pantalla anterior
+        btnBack.setOnClickListener(v -> finish());
 
-        btnLogin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String email = editEmail.getText().toString().trim();
-                String password = editPassword.getText().toString().trim();
-                
-                if (email.isEmpty() || password.isEmpty()) {
-                    Toast.makeText(LoginActivity.this, "Por favor completa todos los campos", Toast.LENGTH_SHORT).show();
-                } else {
-                    signInWithEmailAndPassword(email, password);
-                }
-            }
-        });
+        // Acción de iniciar sesión
+        btnLogin.setOnClickListener(v -> loginUser());
     }
 
-    @Override
-    protected void onStart() {
-        super.onStart();
-        // Verificar si el usuario ya está autenticado
-        FirebaseUser currentUser = mAuth.getCurrentUser();
-        if (currentUser != null) {
-            // Si ya hay un usuario logueado, ir a MainActivity
-            navigateToMainActivity();
+    private void loginUser() {
+        String email = editEmail.getText().toString().trim();
+        String password = editPassword.getText().toString().trim();
+
+        // Validaciones básicas
+        if (TextUtils.isEmpty(email)) {
+            editEmail.setError("Ingresa tu correo electrónico");
+            return;
         }
-    }
+        if (TextUtils.isEmpty(password)) {
+            editPassword.setError("Ingresa tu contraseña");
+            return;
+        }
 
-    /**
-     * Implementa signInWithEmailAndPassword según las instrucciones
-     * Método de autenticación con Firebase Auth
-     */
-    private void signInWithEmailAndPassword(String email, String password) {
-        btnLogin.setEnabled(false); // Deshabilitar botón mientras se procesa
-        
+        // Iniciar sesión en Firebase
         mAuth.signInWithEmailAndPassword(email, password)
-            .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
-                @Override
-                public void onComplete(Task<AuthResult> task) {
-                    btnLogin.setEnabled(true); // Rehabilitar botón
-                    
+                .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
-                        // Login exitoso
-                        FirebaseUser user = mAuth.getCurrentUser();
+                        // ✅ Inicio de sesión correcto
                         Toast.makeText(LoginActivity.this, "Inicio de sesión exitoso", Toast.LENGTH_SHORT).show();
-                        // Navegar a MainActivity después del login exitoso
-                        navigateToMainActivity();
-                    } else {
-                        // Error en el login
-                        String errorMessage = "Error al iniciar sesión";
-                        if (task.getException() != null) {
-                            String exceptionMessage = task.getException().getMessage();
-                            if (exceptionMessage.contains("password")) {
-                                errorMessage = "Contraseña incorrecta";
-                            } else if (exceptionMessage.contains("user")) {
-                                errorMessage = "Usuario no encontrado";
-                            } else if (exceptionMessage.contains("network")) {
-                                errorMessage = "Error de conexión";
-                            } else {
-                                errorMessage = exceptionMessage;
-                            }
-                        }
-                        Toast.makeText(LoginActivity.this, errorMessage, Toast.LENGTH_LONG).show();
-                    }
-                }
-            });
-    }
 
-    /**
-     * Navegación a MainActivity después del login exitoso
-     */
-    private void navigateToMainActivity() {
-        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
+                        // Redirigir al Home o MainActivity
+                        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        // ❌ Error en autenticación
+                        Toast.makeText(LoginActivity.this, "Error: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 }
-
