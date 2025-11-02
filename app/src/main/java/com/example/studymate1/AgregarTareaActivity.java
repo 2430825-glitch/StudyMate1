@@ -24,6 +24,7 @@ public class AgregarTareaActivity extends AppCompatActivity {
     private Button btnGuardarTarea;
     private DatabaseReference tareasRef;
     private FirebaseAuth mAuth;
+    private String codigoClase;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,7 +37,18 @@ public class AgregarTareaActivity extends AppCompatActivity {
         btnGuardarTarea = findViewById(R.id.btnGuardarTarea);
 
         mAuth = FirebaseAuth.getInstance();
-        tareasRef = FirebaseDatabase.getInstance().getReference("tareas");
+        
+        // Obtener código de clase del intent
+        codigoClase = getIntent().getStringExtra("codigoClase");
+        if (codigoClase != null) {
+            tareasRef = FirebaseDatabase.getInstance().getReference("groups")
+                    .child(codigoClase)
+                    .child("tareas");
+        } else {
+            Toast.makeText(this, "Error: código de clase no encontrado", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
         btnGuardarTarea.setOnClickListener(v -> guardarTarea());
     }
@@ -63,21 +75,5 @@ public class AgregarTareaActivity extends AppCompatActivity {
                     finish();
                 })
                 .addOnFailureListener(e -> Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
-    }
-
-    // Clase interna modelo
-    public static class Tarea {
-        public String id, titulo, descripcion, fechaLimite, userId, fechaCreacion;
-
-        public Tarea() {}
-
-        public Tarea(String id, String titulo, String descripcion, String fechaLimite, String userId, String fechaCreacion) {
-            this.id = id;
-            this.titulo = titulo;
-            this.descripcion = descripcion;
-            this.fechaLimite = fechaLimite;
-            this.userId = userId;
-            this.fechaCreacion = fechaCreacion;
-        }
     }
 }

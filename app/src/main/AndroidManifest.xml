@@ -44,6 +44,12 @@
         <activity
             android:name=".MainActivity"
             android:exported="false" />
+        <activity
+            android:name=".CompanionMainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GroupLeaderMainActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

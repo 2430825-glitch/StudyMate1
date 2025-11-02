@@ -9,14 +9,16 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.*;
 
 public class JoinClassActivity extends AppCompatActivity {
 
     private EditText etCodigoClase;
     private Button btnUnirseClase;
-    private DatabaseReference mDatabase;
-    private String uid;
+
+    private FirebaseAuth mAuth;
+    private DatabaseReference dbRef, groupsRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,65 +27,52 @@ public class JoinClassActivity extends AppCompatActivity {
 
         etCodigoClase = findViewById(R.id.etCodigoClase);
         btnUnirseClase = findViewById(R.id.btnUnirseClase);
-        mDatabase = FirebaseDatabase.getInstance().getReference();
-        uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
 
-        btnUnirseClase.setOnClickListener(v -> {
-            String codigo = etCodigoClase.getText().toString().trim();
+        mAuth = FirebaseAuth.getInstance();
+        dbRef = FirebaseDatabase.getInstance().getReference("users");
+        groupsRef = FirebaseDatabase.getInstance().getReference("groups");
 
-            if (codigo.isEmpty()) {
-                Toast.makeText(this, "Introduce un código de clase", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            if (codigo.length() != 6) {
-                Toast.makeText(this, "El código debe tener 6 dígitos", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            verificarYUnirseAClase(codigo);
-        });
+        btnUnirseClase.setOnClickListener(v -> unirClase());
     }
 
-    /**
-     * Verifica si el código de clase existe en Firebase antes de unirse.
-     */
-    private void verificarYUnirseAClase(String codigo) {
-        DatabaseReference grupoRef = mDatabase.child("grupos").child(codigo);
+    private void unirClase() {
+        String codigo = etCodigoClase.getText().toString().trim();
 
-        grupoRef.addListenerForSingleValueEvent(new ValueEventListener() {
+        if(codigo.isEmpty() || codigo.length() != 6) {
+            Toast.makeText(this, "Ingresa un código válido de 6 dígitos", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        groupsRef.child(codigo).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot snapshot) {
-                if (!snapshot.exists()) {
-                    Toast.makeText(JoinClassActivity.this, "El código de clase no existe", Toast.LENGTH_SHORT).show();
+                if(!snapshot.exists()) {
+                    Toast.makeText(JoinClassActivity.this, "Código no encontrado", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                // Guardar el código de clase en el perfil del usuario
-                mDatabase.child("usuarios").child(uid).child("codigoClase").setValue(codigo)
-                        .addOnSuccessListener(aVoid -> {
-                            // Agregar usuario a la lista de miembros del grupo
-                            grupoRef.child("miembros").child(uid).setValue(true)
-                                    .addOnSuccessListener(aVoid2 -> {
-                                        Toast.makeText(JoinClassActivity.this, "Te uniste correctamente a la clase", Toast.LENGTH_SHORT).show();
+                FirebaseUser user = mAuth.getCurrentUser();
+                if(user == null) return;
 
-                                        // Redirigir al MainActivity
-                                        Intent intent = new Intent(JoinClassActivity.this, MainActivity.class);
-                                        intent.putExtra("codigoClase", codigo);
-                                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                                        startActivity(intent);
-                                        finish();
-                                    })
-                                    .addOnFailureListener(e ->
-                                            Toast.makeText(JoinClassActivity.this, "Error al agregarte al grupo: " + e.getMessage(), Toast.LENGTH_SHORT).show());
-                        })
-                        .addOnFailureListener(e ->
-                                Toast.makeText(JoinClassActivity.this, "Error al guardar tu clase: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                String uid = user.getUid();
+
+                dbRef.child(uid).child("groupCode").setValue(codigo);
+                groupsRef.child(codigo).child("members").child(uid).setValue(true)
+                        .addOnCompleteListener(task -> {
+                            if(task.isSuccessful()) {
+                                Intent i = new Intent(JoinClassActivity.this, CompanionMainActivity.class);
+                                i.putExtra("codigoClase", codigo);
+                                startActivity(i);
+                                finish();
+                            } else {
+                                Toast.makeText(JoinClassActivity.this, "Error al unirse al grupo", Toast.LENGTH_SHORT).show();
+                            }
+                        });
             }
 
             @Override
             public void onCancelled(DatabaseError error) {
-                Toast.makeText(JoinClassActivity.this, "Error de base de datos: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(JoinClassActivity.this, "Error de conexión", Toast.LENGTH_SHORT).show();
             }
         });
     }

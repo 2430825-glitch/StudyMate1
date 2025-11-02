@@ -3,14 +3,13 @@ package com.example.studymate1;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.ImageView;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class LoginOptionsActivity extends AppCompatActivity {
 
     private Button btnLogin, btnRegister;
-    private ImageView btnBack;
-    private String userRole;
+    private String role;
     private String groupCode;
 
     @Override
@@ -20,25 +19,23 @@ public class LoginOptionsActivity extends AppCompatActivity {
 
         btnLogin = findViewById(R.id.btnLogin);
         btnRegister = findViewById(R.id.btnRegister);
-        btnBack = findViewById(R.id.btnBack);
 
-        Intent intent = getIntent();
-        userRole = intent.getStringExtra(WelcomeActivity.EXTRA_ROLE);
-        groupCode = intent.getStringExtra(WelcomeActivity.EXTRA_GROUP_CODE);
+        // Obtener datos de WelcomeActivity
+        role = getIntent().getStringExtra(WelcomeActivity.EXTRA_ROLE);
+        groupCode = getIntent().getStringExtra(WelcomeActivity.EXTRA_GROUP_CODE);
 
         btnLogin.setOnClickListener(v -> {
-            Intent i = new Intent(this, LoginActivity.class);
-            i.putExtra(WelcomeActivity.EXTRA_ROLE, userRole);
-            startActivity(i);
+            Intent intent = new Intent(LoginOptionsActivity.this, LoginActivity.class);
+            intent.putExtra(WelcomeActivity.EXTRA_ROLE, role);
+            intent.putExtra(WelcomeActivity.EXTRA_GROUP_CODE, groupCode);
+            startActivity(intent);
         });
 
         btnRegister.setOnClickListener(v -> {
-            Intent i = new Intent(this, RegisterActivity.class);
-            i.putExtra(WelcomeActivity.EXTRA_ROLE, userRole);
-            i.putExtra(WelcomeActivity.EXTRA_GROUP_CODE, groupCode);
-            startActivity(i);
+            Intent intent = new Intent(LoginOptionsActivity.this, RegisterActivity.class);
+            intent.putExtra(WelcomeActivity.EXTRA_ROLE, role);
+            intent.putExtra(WelcomeActivity.EXTRA_GROUP_CODE, groupCode);
+            startActivity(intent);
         });
-
-        btnBack.setOnClickListener(v -> finish());
     }
 }

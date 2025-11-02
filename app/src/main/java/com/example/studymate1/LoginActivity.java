@@ -15,58 +15,61 @@ import com.google.firebase.database.*;
 
 public class LoginActivity extends AppCompatActivity {
 
-    private FirebaseAuth mAuth;
-    private DatabaseReference mDatabase;
-    private EditText editEmail, editPassword;
+    private EditText etEmail, etPassword;
     private Button btnLogin;
+    private ImageView btnBack;
+
+    private FirebaseAuth mAuth;
+    private DatabaseReference dbRef;
+
+    private String role, groupCode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        mAuth = FirebaseAuth.getInstance();
-        mDatabase = FirebaseDatabase.getInstance().getReference("usuarios");
-
-        editEmail = findViewById(R.id.editEmail);
-        editPassword = findViewById(R.id.editPassword);
+        etEmail = findViewById(R.id.editEmail);
+        etPassword = findViewById(R.id.editPassword);
         btnLogin = findViewById(R.id.btnLogin);
-        ImageView btnBack = findViewById(R.id.btnBack);
+        btnBack = findViewById(R.id.btnBack);
+
+        mAuth = FirebaseAuth.getInstance();
+        dbRef = FirebaseDatabase.getInstance().getReference("users");
+
+        // Obtener rol y código desde la pantalla anterior
+        role = getIntent().getStringExtra(WelcomeActivity.EXTRA_ROLE);
+        groupCode = getIntent().getStringExtra(WelcomeActivity.EXTRA_GROUP_CODE);
 
         btnBack.setOnClickListener(v -> finish());
-
-        btnLogin.setOnClickListener(v -> {
-            String email = editEmail.getText().toString().trim();
-            String password = editPassword.getText().toString().trim();
-
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            loginUser(email, password);
-        });
+        btnLogin.setOnClickListener(v -> loginUser());
     }
 
-    private void loginUser(String email, String password) {
-        btnLogin.setEnabled(false);
+    private void loginUser() {
+        String email = etEmail.getText().toString().trim();
+        String password = etPassword.getText().toString().trim();
+
+        if (email.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(task -> {
-                    btnLogin.setEnabled(true);
-
-                    if (task.isSuccessful()) {
-                        FirebaseUser user = mAuth.getCurrentUser();
-                        if (user != null) {
-                            verificarRol(user.getUid());
-                        }
-                    } else {
-                        Toast.makeText(this, "Error al iniciar sesión", Toast.LENGTH_SHORT).show();
+                    if (!task.isSuccessful()) {
+                        Toast.makeText(this, "Error al iniciar sesión: " +
+                                        (task.getException() != null ? task.getException().getMessage() : ""),
+                                Toast.LENGTH_SHORT).show();
+                        return;
                     }
+
+                    FirebaseUser user = mAuth.getCurrentUser();
+                    if (user != null) checkUserRole(user.getUid());
                 });
     }
 
-    private void verificarRol(String userId) {
-        mDatabase.child(userId).addListenerForSingleValueEvent(new ValueEventListener() {
+    private void checkUserRole(String uid) {
+        dbRef.child(uid).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot snapshot) {
                 if (!snapshot.exists()) {
@@ -74,35 +77,33 @@ public class LoginActivity extends AppCompatActivity {
                     return;
                 }
 
-                String rol = snapshot.child("rol").getValue(String.class);
-                String codigoClase = snapshot.child("codigoClase").getValue(String.class);
+                String userRole = snapshot.child("role").getValue(String.class);
+                String userGroupCode = snapshot.child("groupCode").getValue(String.class);
 
-                if ("jefe".equalsIgnoreCase(rol)) {
-                    // 🔹 Jefe de grupo entra directo
-                    Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                    intent.putExtra("codigoClase", codigoClase);
-                    startActivity(intent);
+                if ("jefe".equals(userRole)) {
+                    // Jefe → directo al panel de jefe
+                    Intent i = new Intent(LoginActivity.this, GroupLeaderMainActivity.class);
+                    i.putExtra("codigoClase", userGroupCode);
+                    startActivity(i);
                     finish();
-
-                } else if ("companion".equalsIgnoreCase(rol)) {
-                    // 🔹 Compañero: si no tiene grupo, lo mandamos a unirse
-                    if (codigoClase == null || codigoClase.isEmpty()) {
+                } else if ("companion".equals(userRole)) {
+                    // Compañero → revisar si ya está en grupo
+                    if (userGroupCode == null || userGroupCode.isEmpty()) {
                         startActivity(new Intent(LoginActivity.this, JoinClassActivity.class));
                     } else {
-                        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                        intent.putExtra("codigoClase", codigoClase);
-                        startActivity(intent);
+                        Intent i = new Intent(LoginActivity.this, CompanionMainActivity.class);
+                        i.putExtra("codigoClase", userGroupCode);
+                        startActivity(i);
                     }
                     finish();
-
                 } else {
-                    Toast.makeText(LoginActivity.this, "Rol desconocido o no asignado", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(LoginActivity.this, "Rol desconocido", Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
             public void onCancelled(DatabaseError error) {
-                Toast.makeText(LoginActivity.this, "Error de base de datos: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, "Error al obtener datos del usuario", Toast.LENGTH_SHORT).show();
             }
         });
     }
