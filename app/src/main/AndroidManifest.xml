@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyMate1">
         <activity
+            android:name=".JoinClassActivity"
+            android:exported="false" />
+        <activity
             android:name=".AgregarTareaActivity"
             android:exported="false" />
         <activity

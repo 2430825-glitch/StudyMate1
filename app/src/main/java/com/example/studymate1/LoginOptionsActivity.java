@@ -1,58 +1,44 @@
 package com.example.studymate1;
 
-import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.ImageButton;
 import android.widget.ImageView;
+import androidx.appcompat.app.AppCompatActivity;
 
 public class LoginOptionsActivity extends AppCompatActivity {
 
-    private ImageView btnBack;
     private Button btnLogin, btnRegister;
-    private ImageButton btnGoogle, btnMicrosoft;
+    private ImageView btnBack;
+    private String userRole;
+    private String groupCode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login_options);
 
-        // Referencias
-        btnBack = findViewById(R.id.btnBack);
         btnLogin = findViewById(R.id.btnLogin);
         btnRegister = findViewById(R.id.btnRegister);
-        btnGoogle = findViewById(R.id.btnGoogle);
-        btnMicrosoft = findViewById(R.id.btnMicrosoft);
+        btnBack = findViewById(R.id.btnBack);
 
-        // Volver al inicio (WelcomeActivity)
-        btnBack.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginOptionsActivity.this, WelcomeActivity.class);
-            startActivity(intent);
-            finish();
-        });
+        Intent intent = getIntent();
+        userRole = intent.getStringExtra(WelcomeActivity.EXTRA_ROLE);
+        groupCode = intent.getStringExtra(WelcomeActivity.EXTRA_GROUP_CODE);
 
-        // Ir a LoginActivity
         btnLogin.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginOptionsActivity.this, LoginActivity.class);
-            startActivity(intent);
+            Intent i = new Intent(this, LoginActivity.class);
+            i.putExtra(WelcomeActivity.EXTRA_ROLE, userRole);
+            startActivity(i);
         });
 
-        // Ir a RegisterActivity
         btnRegister.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginOptionsActivity.this, RegisterActivity.class);
-            startActivity(intent);
+            Intent i = new Intent(this, RegisterActivity.class);
+            i.putExtra(WelcomeActivity.EXTRA_ROLE, userRole);
+            i.putExtra(WelcomeActivity.EXTRA_GROUP_CODE, groupCode);
+            startActivity(i);
         });
 
-        // Google y Microsoft (aún sin lógica)
-        btnGoogle.setOnClickListener(v ->
-                // Aquí luego añadiremos la autenticación con Google
-                // Por ahora solo mostramos un mensaje
-                android.widget.Toast.makeText(this, "Iniciar con Google (próximamente)", android.widget.Toast.LENGTH_SHORT).show()
-        );
-
-        btnMicrosoft.setOnClickListener(v ->
-                android.widget.Toast.makeText(this, "Iniciar con Microsoft (próximamente)", android.widget.Toast.LENGTH_SHORT).show()
-        );
+        btnBack.setOnClickListener(v -> finish());
     }
 }
