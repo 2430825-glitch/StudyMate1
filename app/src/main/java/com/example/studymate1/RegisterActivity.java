@@ -2,7 +2,7 @@ package com.example.studymate1;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.TextUtils;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -14,17 +14,20 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.auth.FirebaseUser;
 
 public class RegisterActivity extends AppCompatActivity {
 
-    private EditText editName, editLastName, editEmail, editPassword;
-    private Button btnRegister;
-    private ImageView btnBack;
     private FirebaseAuth mAuth;
-    private DatabaseReference usersRef;
+    private EditText editName;
+    private EditText editLastName;
+    private EditText editEmail;
+    private EditText editPassword;
+    private Button btnRegister;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,104 +35,96 @@ public class RegisterActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_register);
 
-        // Ajustar header (por si usas EdgeToEdge)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.header), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(0, systemBars.top, 0, 0);
             return insets;
         });
 
-        // Inicializar Firebase
+        // Inicializar Firebase Auth
         mAuth = FirebaseAuth.getInstance();
-        usersRef = FirebaseDatabase.getInstance().getReference("users");
 
-        // Referencias a las vistas
+        ImageView btnBack = findViewById(R.id.btnBack);
+        btnRegister = findViewById(R.id.btnRegister);
         editName = findViewById(R.id.editName);
         editLastName = findViewById(R.id.editLastName);
         editEmail = findViewById(R.id.editEmail);
         editPassword = findViewById(R.id.editPassword);
-        btnRegister = findViewById(R.id.btnRegister);
-        btnBack = findViewById(R.id.btnBack);
 
-        // Botón regresar
-        btnBack.setOnClickListener(v -> finish());
+        btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
 
-        // Acción de registrar
-        btnRegister.setOnClickListener(v -> registerUser());
+        btnRegister.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String name = editName.getText().toString().trim();
+                String lastName = editLastName.getText().toString().trim();
+                String email = editEmail.getText().toString().trim();
+                String password = editPassword.getText().toString().trim();
+
+                if (name.isEmpty() || lastName.isEmpty() || email.isEmpty() || password.isEmpty()) {
+                    Toast.makeText(RegisterActivity.this, "Por favor completa todos los campos", Toast.LENGTH_SHORT).show();
+                } else if (password.length() < 6) {
+                    Toast.makeText(RegisterActivity.this, "La contraseña debe tener al menos 6 caracteres", Toast.LENGTH_SHORT).show();
+                } else {
+                    createUserWithEmailAndPassword(email, password);
+                }
+            }
+        });
     }
 
-    private void registerUser() {
-        String name = editName.getText().toString().trim();
-        String lastName = editLastName.getText().toString().trim();
-        String email = editEmail.getText().toString().trim();
-        String password = editPassword.getText().toString().trim();
+    /**
+     * Implementa createUserWithEmailAndPassword según las instrucciones
+     * Método de registro con Firebase Auth
+     */
+    private void createUserWithEmailAndPassword(String email, String password) {
+        btnRegister.setEnabled(false); // Deshabilitar botón mientras se procesa
 
-        // Validaciones básicas
-        if (TextUtils.isEmpty(name)) {
-            editName.setError("Ingresa tu nombre");
-            return;
-        }
-        if (TextUtils.isEmpty(lastName)) {
-            editLastName.setError("Ingresa tu apellido");
-            return;
-        }
-        if (TextUtils.isEmpty(email)) {
-            editEmail.setError("Ingresa tu correo electrónico");
-            return;
-        }
-        if (TextUtils.isEmpty(password)) {
-            editPassword.setError("Ingresa una contraseña");
-            return;
-        }
-        if (password.length() < 6) {
-            editPassword.setError("La contraseña debe tener al menos 6 caracteres");
-            return;
-        }
-
-        // Crear usuario en Firebase Authentication
         mAuth.createUserWithEmailAndPassword(email, password)
-                .addOnCompleteListener(this, task -> {
+            .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+                @Override
+                public void onComplete(Task<AuthResult> task) {
+                    btnRegister.setEnabled(true); // Rehabilitar botón
+
                     if (task.isSuccessful()) {
-                        // ✅ Usuario creado correctamente
-                        String userId = mAuth.getCurrentUser().getUid();
-
-                        // Crear objeto de usuario
-                        User user = new User(name, lastName, email);
-
-                        // Guardar en Realtime Database
-                        usersRef.child(userId).setValue(user)
-                                .addOnCompleteListener(saveTask -> {
-                                    if (saveTask.isSuccessful()) {
-                                        Toast.makeText(RegisterActivity.this, "Registro exitoso", Toast.LENGTH_SHORT).show();
-
-                                        // Redirigir al Login o Home
-                                        Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
-                                        startActivity(intent);
-                                        finish();
-                                    } else {
-                                        Toast.makeText(RegisterActivity.this, "Error al guardar los datos", Toast.LENGTH_SHORT).show();
-                                    }
-                                });
-
+                        // Registro exitoso
+                        FirebaseUser user = mAuth.getCurrentUser();
+                        Toast.makeText(RegisterActivity.this, "Registro exitoso", Toast.LENGTH_SHORT).show();
+                        // Navegar a MainActivity después del registro exitoso
+                        navigateToMainActivity();
                     } else {
-                        // ❌ Error al registrar
-                        Toast.makeText(RegisterActivity.this, "Error: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                        // Error en el registro
+                        String errorMessage = "Error al registrar usuario";
+                        if (task.getException() != null) {
+                            String exceptionMessage = task.getException().getMessage();
+                            if (exceptionMessage.contains("email")) {
+                                errorMessage = "El correo electrónico ya está registrado";
+                            } else if (exceptionMessage.contains("password")) {
+                                errorMessage = "La contraseña es muy débil";
+                            } else if (exceptionMessage.contains("network")) {
+                                errorMessage = "Error de conexión";
+                            } else {
+                                errorMessage = exceptionMessage;
+                            }
+                        }
+                        Toast.makeText(RegisterActivity.this, errorMessage, Toast.LENGTH_LONG).show();
                     }
-                });
+                }
+            });
     }
 
-    // Clase auxiliar para guardar los datos del usuario
-    public static class User {
-        public String name, lastName, email;
-
-        public User() {
-            // Constructor vacío requerido por Firebase
-        }
-
-        public User(String name, String lastName, String email) {
-            this.name = name;
-            this.lastName = lastName;
-            this.email = email;
-        }
+    /**
+     * Navegación a MainActivity después del registro exitoso
+     */
+    private void navigateToMainActivity() {
+        Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }
+

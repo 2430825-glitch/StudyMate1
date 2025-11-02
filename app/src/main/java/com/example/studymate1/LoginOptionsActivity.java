@@ -1,64 +1,58 @@
 package com.example.studymate1;
 
+import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
 public class LoginOptionsActivity extends AppCompatActivity {
+
+    private ImageView btnBack;
+    private Button btnLogin, btnRegister;
+    private ImageButton btnGoogle, btnMicrosoft;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login_options);
 
-        // Ajustar el header (status bar)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.header), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(0, systemBars.top, 0, 0);
-            return insets;
+        // Referencias
+        btnBack = findViewById(R.id.btnBack);
+        btnLogin = findViewById(R.id.btnLogin);
+        btnRegister = findViewById(R.id.btnRegister);
+        btnGoogle = findViewById(R.id.btnGoogle);
+        btnMicrosoft = findViewById(R.id.btnMicrosoft);
+
+        // Volver al inicio (WelcomeActivity)
+        btnBack.setOnClickListener(v -> {
+            Intent intent = new Intent(LoginOptionsActivity.this, WelcomeActivity.class);
+            startActivity(intent);
+            finish();
         });
 
-        // Referencias a elementos del layout
-        ImageView btnBack = findViewById(R.id.btnBack);
-        Button btnLogin = findViewById(R.id.btnLogin);
-        Button btnRegister = findViewById(R.id.btnRegister);
-        ImageButton btnGoogle = findViewById(R.id.btnGoogle);
-        ImageButton btnMicrosoft = findViewById(R.id.btnMicrosoft);
-
-        // Acción de regresar (volver a la pantalla anterior)
-        btnBack.setOnClickListener(v -> finish());
-
-        // Ir a pantalla de inicio de sesión
+        // Ir a LoginActivity
         btnLogin.setOnClickListener(v -> {
             Intent intent = new Intent(LoginOptionsActivity.this, LoginActivity.class);
             startActivity(intent);
         });
 
-        // Ir a pantalla de registro
+        // Ir a RegisterActivity
         btnRegister.setOnClickListener(v -> {
             Intent intent = new Intent(LoginOptionsActivity.this, RegisterActivity.class);
             startActivity(intent);
         });
 
-        // (Opcional) Google y Microsoft: aún no implementado
-        // Solo muestran un mensaje o log
-        btnGoogle.setOnClickListener(v -> {
-            // Aquí luego puedes agregar login con Google
-            // Ejemplo: startGoogleSignIn();
-        });
+        // Google y Microsoft (aún sin lógica)
+        btnGoogle.setOnClickListener(v ->
+                // Aquí luego añadiremos la autenticación con Google
+                // Por ahora solo mostramos un mensaje
+                android.widget.Toast.makeText(this, "Iniciar con Google (próximamente)", android.widget.Toast.LENGTH_SHORT).show()
+        );
 
-        btnMicrosoft.setOnClickListener(v -> {
-            // Aquí luego puedes agregar login con Microsoft
-            // Ejemplo: startMicrosoftSignIn();
-        });
+        btnMicrosoft.setOnClickListener(v ->
+                android.widget.Toast.makeText(this, "Iniciar con Microsoft (próximamente)", android.widget.Toast.LENGTH_SHORT).show()
+        );
     }
 }
