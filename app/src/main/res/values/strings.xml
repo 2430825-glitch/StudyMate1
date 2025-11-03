@@ -11,4 +11,8 @@
     <string name="password">Contraseña</string>
     <string name="register_button">Registrar</string>
     <string name="login_button">Iniciar sesión</string>
+
+    <string name="facebook_app_id">1382056250114955</string>
+    <string name="fb_login_protocol_scheme">fb1382056250114955</string>
+    <string name="facebook_client_token">093648ebe991e6231ff65ce518899af7</string>
 </resources>

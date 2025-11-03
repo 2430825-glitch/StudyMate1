@@ -1,4 +1,4 @@
-package com.example.studymate1.adapters;
+package com.example.studymate1v2.adapters;
 
 import android.graphics.Paint;
 import android.view.LayoutInflater;
@@ -10,8 +10,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.studymate1.R;
-import com.example.studymate1.models.Task;
+import com.example.studymate1v2.R;
+import com.example.studymate1v2.models.Task;
 
 import java.util.List;
 

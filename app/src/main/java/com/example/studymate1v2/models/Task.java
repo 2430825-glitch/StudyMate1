@@ -1,4 +1,4 @@
-package com.example.studymate1.models;
+package com.example.studymate1v2.models;
 
 public class Task {
     private long id;

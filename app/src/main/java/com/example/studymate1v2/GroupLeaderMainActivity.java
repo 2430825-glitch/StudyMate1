@@ -1,4 +1,4 @@
-package com.example.studymate1;
+package com.example.studymate1v2;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -20,7 +20,6 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.*;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class GroupLeaderMainActivity extends AppCompatActivity {

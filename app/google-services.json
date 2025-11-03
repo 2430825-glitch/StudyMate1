@@ -1,26 +1,45 @@
 {
   "project_info": {
-    "project_number": "1089886685781",
-    "project_id": "studymatev4",
-    "storage_bucket": "studymatev4.firebasestorage.app"
+    "project_number": "882816100391",
+    "firebase_url": "https://studymatev2-6022d-default-rtdb.firebaseio.com",
+    "project_id": "studymatev2-6022d",
+    "storage_bucket": "studymatev2-6022d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1089886685781:android:958891691aa3c42c42e2dc",
+        "mobilesdk_app_id": "1:882816100391:android:46906fb58d8b79483a8602",
         "android_client_info": {
-          "package_name": "com.example.studymate1"
+          "package_name": "com.example.studymate1v2"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "882816100391-preps6etdm4ob2abdvm47d7b49qn84hn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.studymate1v2",
+            "certificate_hash": "3fa9bc38bca73bb3949adf4dbf6d25923ee4d908"
+          }
+        },
+        {
+          "client_id": "882816100391-4fbi9rdf4scdc7ago7l79ulkk4dp6sv7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyB5-Je20vQKBUAKrrR_e-Zv4g65NQK31vg"
+          "current_key": "AIzaSyBYXf5HZu76W030I5E8WR3Z9duvDUFf9yE"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "882816100391-4fbi9rdf4scdc7ago7l79ulkk4dp6sv7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

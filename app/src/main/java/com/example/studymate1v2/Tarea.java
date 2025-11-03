@@ -1,4 +1,4 @@
-package com.example.studymate1;
+package com.example.studymate1v2;
 
 public class Tarea {
     private String id, titulo, descripcion, fechaLimite, userId, fechaCreacion;

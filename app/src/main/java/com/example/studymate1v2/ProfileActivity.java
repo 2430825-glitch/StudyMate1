@@ -1,8 +1,7 @@
-package com.example.studymate1;
+package com.example.studymate1v2;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
