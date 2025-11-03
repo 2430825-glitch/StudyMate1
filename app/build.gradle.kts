@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.studymate1"
+    namespace = "com.example.studymate1v2"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.studymate1"
+        applicationId = "com.example.studymate1v2"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -42,9 +42,16 @@ dependencies {
     implementation(libs.credentials)
     implementation(libs.credentials.play.services.auth)
     implementation(libs.googleid)
+    implementation(libs.firebase.ai)
+    implementation(libs.firebase.database)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
     implementation("com.google.firebase:firebase-database:21.0.0")
     implementation("com.google.firebase:firebase-auth:23.0.0")
+    implementation(platform("com.google.firebase:firebase-bom:34.5.0"))
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.android.gms:play-services-auth:21.2.0")
+    implementation("com.google.firebase:firebase-firestore:25.0.0")
+    implementation("com.facebook.android:facebook-login:[15,16)")
 }

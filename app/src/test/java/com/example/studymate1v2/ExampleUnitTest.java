@@ -1,4 +1,4 @@
-package com.example.studymate1;
+package com.example.studymate1v2;
 
 import org.junit.Test;
 
