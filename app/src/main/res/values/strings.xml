@@ -15,4 +15,7 @@
     <string name="facebook_app_id">1382056250114955</string>
     <string name="fb_login_protocol_scheme">fb1382056250114955</string>
     <string name="facebook_client_token">093648ebe991e6231ff65ce518899af7</string>
+
+    <!-- Client ID requerido por GoogleSignInOptions (desde google-services.json) -->
+    <string name="default_web_client_id">882816100391-preps6etdm4ob2abdvm47d7b49qn84hn.apps.googleusercontent.com</string>
 </resources>
