@@ -1,37 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:padding="24dp"
-    android:gravity="center"
+    android:gravity="center_horizontal"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F9F9FB">
+    android:background="#F5F5F7">
 
+    <!-- Ícono de libro -->
+    <ImageView
+        android:id="@+id/iconLibro"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@drawable/ic_book"
+        android:contentDescription="Icono de libro"
+        android:tint="#AFA7F1"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Título -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Unirse a una clase"
         android:textSize="22sp"
         android:textStyle="bold"
-        android:textColor="#333"
-        android:layout_marginBottom="16dp"/>
+        android:textColor="#333333"
+        android:layout_marginBottom="24dp"/>
 
-    <EditText
-        android:id="@+id/etCodigoClase"
+    <!-- Campo de texto -->
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Código de clase (6 dígitos)"
-        android:inputType="number"
-        android:background="@android:drawable/edit_text"
-        android:padding="12dp"
-        android:textColor="#000"/>
+        app:boxBackgroundMode="outlined"
+        app:boxStrokeColor="#AFA7F1"
+        app:startIconDrawable="@drawable/ic_key"
+        app:startIconTint="#AFA7F1"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        android:layout_marginBottom="24dp">
 
-    <Button
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etCodigoClase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:textColor="#000000" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Botón -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnUnirseClase"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Unirse"
-        android:layout_marginTop="20dp"
-        android:backgroundTint="#AFA7F1"/>
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        app:cornerRadius="16dp"
+        app:backgroundTint="#AFA7F1"
+        android:elevation="6dp" />
 
 </LinearLayout>

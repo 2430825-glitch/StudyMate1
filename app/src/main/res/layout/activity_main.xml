@@ -5,23 +5,26 @@
     android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     tools:context=".MainActivity">
 
-    <!-- Contenido principal de la pantalla -->
+    <!-- CONTENIDO PRINCIPAL -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:background="#F9F9FB">
 
-        <!-- Barra superior con botón para abrir el menú -->
+        <!-- TOOLBAR -->
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#D7D3F3"
-            android:theme="@style/ThemeOverlay.AppCompat.ActionBar"
-            android:elevation="4dp">
+            android:background="@drawable/toolbar_gradient"
+            android:elevation="6dp"
+            android:minHeight="?attr/actionBarSize"
+            android:paddingHorizontal="8dp"
+            app:titleTextColor="@color/white">
 
             <ImageButton
                 android:id="@+id/btnMenu"
@@ -29,31 +32,53 @@
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
                 android:src="@drawable/ic_menu"
-                android:contentDescription="Menú de usuario" />
+                android:contentDescription="Abrir menú"
+                app:tint="@color/white" />
         </androidx.appcompat.widget.Toolbar>
 
-        <!-- Contenido de ejemplo -->
-        <TextView
+        <!-- BIENVENIDA -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Bienvenido a StudyMate"
-            android:textAlignment="center"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginTop="40dp"
-            android:textColor="#333" />
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="32dp">
 
+            <TextView
+                android:id="@+id/tvBienvenida"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bienvenido a StudyMate 👋"
+                android:textAlignment="center"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/dark_gray" />
+
+            <TextView
+                android:id="@+id/tvSubtitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Administra tus clases y tareas fácilmente"
+                android:textAlignment="center"
+                android:textSize="14sp"
+                android:textColor="@color/gray"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- TÍTULO DE SECCIÓN -->
         <TextView
             android:id="@+id/tvTituloTareas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Tareas del grupo"
-            android:textSize="20sp"
+            android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="#333"
-            android:layout_marginTop="30dp"
-            android:paddingStart="20dp" />
+            android:textColor="@color/dark_gray"
+            android:layout_marginTop="24dp"
+            android:paddingStart="20dp"
+            android:paddingBottom="8dp" />
 
+        <!-- LISTA DE TAREAS -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerTareas"
             android:layout_width="match_parent"
@@ -61,8 +86,10 @@
             android:layout_weight="1"
             android:padding="16dp"
             android:clipToPadding="false"
-            android:scrollbars="vertical" />
+            android:scrollbars="vertical"
+            android:overScrollMode="never" />
 
+        <!-- BOTÓN AGREGAR -->
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/btnAgregarTarea"
             android:layout_width="wrap_content"
@@ -70,68 +97,92 @@
             android:layout_gravity="end|bottom"
             android:layout_margin="24dp"
             android:contentDescription="Agregar tarea"
-            app:backgroundTint="#AFA7F1"
+            app:backgroundTint="@color/light_purple"
+            app:tint="@color/white"
             app:srcCompat="@drawable/ic_add" />
-
-
     </LinearLayout>
 
-    <!-- Panel lateral del usuario -->
+    <!-- MENU LATERAL -->
     <LinearLayout
         android:id="@+id/menuLateral"
-        android:layout_width="250dp"
+        android:layout_width="280dp"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:background="#ECEAFF"
-        android:padding="20dp"
+        android:background="@drawable/menu_background_gradient"
+        android:padding="24dp"
+        android:gravity="top"
         android:layout_gravity="start">
 
-        <ImageView
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_gravity="center"
-            android:src="@drawable/ic_user"
-            android:contentDescription="Foto de perfil" />
-
-        <TextView
-            android:id="@+id/tvNombreUsuario"
-            android:layout_width="wrap_content"
+        <!-- PERFIL -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Alumno: José Luis Rivero Avila"
-            android:textStyle="bold"
-            android:layout_marginTop="10dp"
-            android:textColor="#333" />
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingBottom="16dp">
 
-        <TextView
-            android:id="@+id/tvPerfil"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Perfil: Jefe de grupo"
-            android:textColor="#555" />
+            <ImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/ic_user"
+                android:contentDescription="Foto de perfil"
+                android:background="@drawable/circle_bg_white"
+                android:padding="8dp" />
 
-        <TextView
-            android:id="@+id/tvCodigoClase"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Código de clase: *****"
-            android:textColor="#555"
-            android:layout_marginBottom="20dp" />
+            <TextView
+                android:id="@+id/tvNombreUsuario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Alumno: José Luis Rivero Ávila"
+                android:textStyle="bold"
+                android:textColor="@color/dark_gray"
+                android:layout_marginTop="10dp"
+                android:textSize="16sp"
+                android:gravity="center" />
 
+            <TextView
+                android:id="@+id/tvPerfil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Perfil: Jefe de grupo"
+                android:textColor="@color/gray"
+                android:textSize="14sp"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/tvCodigoClase"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Código de clase: *****"
+                android:textColor="@color/gray"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#DAD9F0"
+            android:layout_marginBottom="16dp" />
+
+        <!-- BOTONES DE ACCIÓN -->
         <Button
             android:id="@+id/btnCambiarContrasena"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Cambiar contraseña"
-            android:backgroundTint="#AFA7F1" />
+            android:textColor="@color/white"
+            android:background="@drawable/button_purple_style"
+            android:layout_marginBottom="12dp" />
 
         <Button
             android:id="@+id/btnCerrarSesion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Cerrar sesión"
-            android:layout_marginTop="10dp"
-            android:backgroundTint="#E57373" />
+            android:textColor="@color/white"
+            android:background="@drawable/button_red_style" />
     </LinearLayout>
 
 </androidx.drawerlayout.widget.DrawerLayout>
-
