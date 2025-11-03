@@ -220,7 +220,7 @@
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/circular_button"
-                android:src="@drawable/ic_microsoft"
+                android:src="@drawable/icons8_facebook"
                 android:contentDescription="Microsoft"
                 android:scaleType="fitCenter"
                 android:padding="12dp" />
